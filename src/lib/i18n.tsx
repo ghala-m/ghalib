@@ -587,12 +587,14 @@ const dict = {
   // --- Registration simulator ---
   simulator: { ar: "محاكي التسجيل", en: "Registration simulator" },
   simHint: {
-    ar: "اختر المواد التي تفكّر بتسجيلها لترى ما ستفتحه من مواد مستقبلية.",
-    en: "Pick the courses you're thinking of registering to see what future courses they unlock.",
+    ar: "تسجيل الفصل القادم بافتراض اجتياز مواد الفصل الحالي — دون تغيير سجلك الأكاديمي.",
+    en: "Next-term registration assuming your current courses are passed — your academic record stays unchanged.",
   },
-  simAvailableToPick: { ar: "مواد متاحة للتسجيل", en: "Courses available to register" },
-  simSelected: { ar: "المواد المختارة", en: "Selected courses" },
-  simUnlocks: { ar: "ستفتح لك", en: "Will unlock for you" },
+  simAssumedPassed: { ar: "مواد الفصل الحالي — اجتياز مفترض", en: "Current courses — assumed passed" },
+  simNewlyOpened: { ar: "فتحت بعد الفصل الحالي", en: "Opened after this term" },
+  simAvailableToPick: { ar: "مواد متاحة لتسجيل الفصل القادم", en: "Courses available for next-term registration" },
+  simSelected: { ar: "تسجيل الفصل القادم", en: "Next-term registration" },
+  simUnlocks: { ar: "ستفتح بعد اجتياز المواد المختارة", en: "Opens after passing the selected courses" },
   simUnlockCount: { ar: "مادة جديدة ستتاح", en: "new courses will open" },
   simNothingYet: {
     ar: "اختر مادة واحدة على الأقل لرؤية ما ستفتحه.",
@@ -611,8 +613,8 @@ const dict = {
   simNoLimit: { ar: "بدون حد", en: "No limit" },
   simSuggest: { ar: "اقترح أفضل تشكيلة", en: "Suggest best combination" },
   simNoAvailable: {
-    ar: "لا توجد مواد متاحة للتسجيل حالياً — أنهِ متطلباتها أولاً.",
-    en: "No courses available to register right now — finish their prerequisites first.",
+    ar: "لا توجد مواد متاحة للفصل القادم حتى مع افتراض اجتياز مواد الفصل الحالي.",
+    en: "No next-term courses are available, even assuming your current courses are passed.",
   },
   simCredits: { ar: "وحدة", en: "credits" },
   // --- Advisor / profile redesign ---

@@ -14,3 +14,4 @@
 - Share study availability validation and prompt construction between study tools and course plans so dates, quantity and time budgets follow the same rules.
 - Render study text with a shared safe Markdown document and prepare PDF blobs before download/share clicks to preserve mobile user activation.
 - Store the selected university's stable official name in the existing profile field and resolve its academic system through the university catalog; all catalog entries currently use the existing system.
+- Keep next-term registration assumptions in a pure simulator-only projection, never in persisted course statuses, so planning cannot alter the academic record or other prerequisite views.

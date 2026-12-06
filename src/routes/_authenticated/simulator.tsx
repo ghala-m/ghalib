@@ -2,8 +2,9 @@ import { useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Check, FlaskConical, Sparkles, X } from "lucide-react";
-import { buildPrereqGraph, bestCombination, simulateUnlocks, CATEGORY_META } from "@/lib/plan";
-import { blockedByAlternative, coursesQuery } from "@/lib/queries";
+import { bestCombination, simulateUnlocks, CATEGORY_META } from "@/lib/plan";
+import { registrationScenario } from "@/lib/registration-simulator";
+import { coursesQuery } from "@/lib/queries";
 import { useI18n } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,7 +12,14 @@ import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/simulator")({
   head: () => ({
-    meta: [{ title: "Registration simulator — Ghalib" }],
+    meta: [
+      { title: "Next-term registration simulator — Ghalib" },
+      { name: "description", content: "Plan next semester with current courses assumed passed, without changing your academic record." },
+      { property: "og:title", content: "Next-term registration simulator — Ghalib" },
+      { property: "og:description", content: "Explore next-term eligibility and newly unlocked courses in your registration plan." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
   }),
   component: SimulatorPage,
 });
@@ -19,36 +27,35 @@ export const Route = createFileRoute("/_authenticated/simulator")({
 function SimulatorPage() {
   const { t, dir } = useI18n();
   const { data: courses = [] } = useQuery(coursesQuery());
-  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [selection, setSelected] = useState<Set<string> | null>(null);
   const [maxCredits, setMaxCredits] = useState<string>("");
   // Remembers past "suggest" results (this session only) so repeated clicks favor a fresh
   // combination instead of repeating the same one.
   const [suggestionHistory, setSuggestionHistory] = useState<Set<string>[]>([]);
 
-  // Candidates: future courses registerable today (same "available" definition as the flow chart).
-  const candidates = useMemo(() => {
-    const { nodes } = buildPrereqGraph(courses);
-    return nodes
-      .filter((n) => n.state === "available")
-      .map((n) => n.course)
-      .filter((c) => !blockedByAlternative(c, courses));
-  }, [courses]);
+  const scenario = useMemo(() => registrationScenario(courses), [courses]);
+  const { candidates, projected, current, newlyAvailable } = scenario;
+  const selected = useMemo(() => {
+    const ids = selection ?? scenario.initialSelection;
+    return new Set(candidates.filter((course) => ids.has(course.id)).map((course) => course.id));
+  }, [selection, scenario, candidates]);
+  const newIds = useMemo(() => new Set(newlyAvailable.map((course) => course.id)), [newlyAvailable]);
 
-  const unlocks = useMemo(() => simulateUnlocks(courses, [...selected]), [courses, selected]);
+  const unlocks = useMemo(() => simulateUnlocks(projected, [...selected]), [projected, selected]);
 
   // Per-candidate marginal unlock count, for the badge on each chip.
   const marginal = useMemo(() => {
     const map = new Map<string, number>();
     for (const c of candidates) {
-      const withC = simulateUnlocks(courses, [...selected, c.id]).length;
+      const withC = simulateUnlocks(projected, [...selected, c.id]).length;
       map.set(c.id, withC - unlocks.length);
     }
     return map;
-  }, [candidates, courses, selected, unlocks.length]);
+  }, [candidates, projected, selected, unlocks.length]);
 
   const toggle = (id: string) =>
     setSelected((prev) => {
-      const next = new Set(prev);
+      const next = new Set(prev ?? selected);
       if (next.has(id)) next.delete(id);
       else next.add(id);
       return next;
@@ -56,7 +63,7 @@ function SimulatorPage() {
 
   const suggest = () => {
     const limit = maxCredits.trim() === "" ? null : Math.max(0, Number(maxCredits) || 0);
-    const { picked } = bestCombination(courses, candidates, limit, suggestionHistory);
+    const { picked } = bestCombination(projected, candidates, limit, suggestionHistory);
     setSelected(new Set(picked.map((p) => p.id)));
     setSuggestionHistory((prev) => [...prev, new Set(picked.map((p) => p.id))].slice(-10));
   };
@@ -73,6 +80,20 @@ function SimulatorPage() {
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">{t("simHint")}</p>
       </header>
+
+      {current.length > 0 ? (
+        <section className="mb-6 border-s-2 border-accent ps-4" aria-label={t("simAssumedPassed")}>
+          <h2 className="text-sm font-semibold">{t("simAssumedPassed")}</h2>
+          <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2">
+            {current.map((course) => (
+              <li key={course.id} className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                <Check className="size-3.5 shrink-0 text-accent" />
+                <span>{course.name}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       {/* Best combination suggester */}
       <div className="panel mb-6 p-4 sm:p-5">
@@ -112,12 +133,13 @@ function SimulatorPage() {
               const gain = marginal.get(c.id) ?? 0;
               return (
                 <li key={c.id}>
-                  <button
+                  <Button
+                    variant="outline"
                     type="button"
                     onClick={() => toggle(c.id)}
                     aria-pressed={active}
                     className={cn(
-                      "flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition-colors",
+                      "h-auto flex-wrap justify-start gap-2 whitespace-normal rounded-full px-3 py-1.5 text-sm shadow-none",
                       active
                         ? "border-accent bg-accent/10 font-medium"
                         : "border-border hover:bg-muted/50",
@@ -130,6 +152,9 @@ function SimulatorPage() {
                       }}
                     />
                     <span className="max-w-48 truncate">{c.name}</span>
+                    {newIds.has(c.id) ? (
+                      <span className="text-xs text-accent">{t("simNewlyOpened")}</span>
+                    ) : null}
                     {c.credits ? (
                       <span className="text-xs text-muted-foreground">{c.credits}</span>
                     ) : null}
@@ -139,7 +164,7 @@ function SimulatorPage() {
                       </span>
                     ) : null}
                     {active ? <Check className="size-3.5 text-accent" /> : null}
-                  </button>
+                  </Button>
                 </li>
               );
             })}
@@ -168,14 +193,16 @@ function SimulatorPage() {
                 className="flex items-center gap-1.5 rounded-lg border border-border px-2.5 py-1 text-sm"
               >
                 <span className="max-w-40 truncate">{c.code || c.name}</span>
-                <button
+                <Button
+                  variant="ghost"
+                  size="icon"
                   type="button"
                   onClick={() => toggle(c.id)}
                   aria-label={c.name}
-                  className="text-muted-foreground hover:text-foreground"
+                  className="size-6 text-muted-foreground hover:text-foreground"
                 >
                   <X className="size-3.5" />
-                </button>
+                </Button>
               </li>
             ))}
           </ul>
