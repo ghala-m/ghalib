@@ -21,6 +21,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           endpoint: string
@@ -41,6 +42,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           role?: string
@@ -60,6 +62,7 @@ export type Database = {
           sent_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           briefing_date: string
           id?: string
@@ -87,6 +90,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           course_id?: string | null
           created_at?: string
@@ -129,6 +133,7 @@ export type Database = {
           sort: number
           university_id: string
         }
+        ComputedFields: never
         Insert: {
           ar: string
           en?: string | null
@@ -161,6 +166,7 @@ export type Database = {
           id: string
           sort: number
         }
+        ComputedFields: never
         Insert: {
           ar: string
           college_id: string
@@ -197,6 +203,7 @@ export type Database = {
           university: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           college?: string | null
           created_at?: string
@@ -233,6 +240,7 @@ export type Database = {
           type: string
           verified: boolean
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           aliases?: string[]
@@ -266,6 +274,7 @@ export type Database = {
           session_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -300,6 +309,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -336,6 +346,7 @@ export type Database = {
           user_id: string
           weight: number | null
         }
+        ComputedFields: never
         Insert: {
           completed?: boolean
           course_id: string
@@ -403,20 +414,21 @@ export type Database = {
           instructor: string | null
           is_retake: boolean
           location: string | null
-          meetings: Json
+          meetings: NonNullable<Json>
           name: string
           nickname: string | null
           notes: string | null
           plan_level: number | null
           prerequisites: string[]
           previous_attempt_id: string | null
-          section_order: Json
+          section_order: NonNullable<Json>
           status: Database["public"]["Enums"]["course_status"]
           syllabus_path: string | null
           term: string | null
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           alt_group?: string | null
           archived?: boolean
@@ -435,14 +447,14 @@ export type Database = {
           instructor?: string | null
           is_retake?: boolean
           location?: string | null
-          meetings?: Json
+          meetings?: NonNullable<Json>
           name: string
           nickname?: string | null
           notes?: string | null
           plan_level?: number | null
           prerequisites?: string[]
           previous_attempt_id?: string | null
-          section_order?: Json
+          section_order?: NonNullable<Json>
           status?: Database["public"]["Enums"]["course_status"]
           syllabus_path?: string | null
           term?: string | null
@@ -467,14 +479,14 @@ export type Database = {
           instructor?: string | null
           is_retake?: boolean
           location?: string | null
-          meetings?: Json
+          meetings?: NonNullable<Json>
           name?: string
           nickname?: string | null
           notes?: string | null
           plan_level?: number | null
           prerequisites?: string[]
           previous_attempt_id?: string | null
-          section_order?: Json
+          section_order?: NonNullable<Json>
           status?: Database["public"]["Enums"]["course_status"]
           syllabus_path?: string | null
           term?: string | null
@@ -500,6 +512,7 @@ export type Database = {
           percentage: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           course_id: string
@@ -534,6 +547,7 @@ export type Database = {
           review_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -569,6 +583,7 @@ export type Database = {
           rating: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           comment: string
           course_name?: string
@@ -608,6 +623,7 @@ export type Database = {
           name: string
           university: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by: string
@@ -658,6 +674,7 @@ export type Database = {
           university_switched_at: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           accent_color?: string | null
           briefing_buffer_minutes?: number
@@ -731,6 +748,7 @@ export type Database = {
           p256dh: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           auth: string
           created_at?: string
@@ -751,7 +769,7 @@ export type Database = {
       }
       study_materials: {
         Row: {
-          content: Json
+          content: NonNullable<Json>
           course_id: string | null
           created_at: string
           id: string
@@ -760,8 +778,9 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          content: Json
+          content: NonNullable<Json>
           course_id?: string | null
           created_at?: string
           id?: string
@@ -771,7 +790,7 @@ export type Database = {
           user_id: string
         }
         Update: {
-          content?: Json
+          content?: NonNullable<Json>
           course_id?: string | null
           created_at?: string
           id?: string
@@ -798,6 +817,7 @@ export type Database = {
           log_date: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           count?: number
           created_at?: string
@@ -825,6 +845,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           end_date?: string | null
@@ -869,6 +890,7 @@ export type Database = {
           user_id: string
           weeks_count: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           credits?: number | null
@@ -903,16 +925,17 @@ export type Database = {
           delete_at: string
           expires_at: string
           id: string
-          snapshot: Json
+          snapshot: NonNullable<Json>
           university: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           delete_at?: string
           expires_at?: string
           id?: string
-          snapshot: Json
+          snapshot: NonNullable<Json>
           university: string
           user_id: string
         }
@@ -921,7 +944,7 @@ export type Database = {
           delete_at?: string
           expires_at?: string
           id?: string
-          snapshot?: Json
+          snapshot?: NonNullable<Json>
           university?: string
           user_id?: string
         }
@@ -936,10 +959,16 @@ export type Database = {
         Args: { p_university: string }
         Returns: undefined
       }
-      _university_tables: { Args: never; Returns: string[] }
-      _wipe_university_data: { Args: never; Returns: undefined }
+      _university_tables: {
+        Args: Record<PropertyKey, never>
+        Returns: string[]
+      }
+      _wipe_university_data: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       admin_list_admins: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           created_at: string
           email: string
@@ -947,15 +976,19 @@ export type Database = {
           user_id: string
         }[]
       }
-      admin_overview: { Args: never; Returns: Json }
+      admin_overview: { Args: Record<PropertyKey, never>; Returns: Json }
       admin_remove_admin: { Args: { p_user_id: string }; Returns: undefined }
       admin_set_admin: {
         Args: { p_email: string; p_role: string }
         Returns: undefined
       }
       can_see_professor: { Args: { p_professor_id: string }; Returns: boolean }
-      is_app_admin: { Args: never; Returns: boolean }
-      is_tech_admin: { Args: never; Returns: boolean }
+      delete_my_account: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      is_app_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_tech_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       list_professor_reviews: {
         Args: { p_professor_id: string }
         Returns: {
@@ -970,17 +1003,19 @@ export type Database = {
           rating: number
         }[]
       }
-      my_admin_role: { Args: never; Returns: string }
+      my_admin_role: { Args: Record<PropertyKey, never>; Returns: string }
       professor_rating_summary: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           average_rating: number
           professor_id: string
           review_count: number
         }[]
       }
-      delete_my_account: { Args: never; Returns: undefined }
-      purge_expired_university_archives: { Args: never; Returns: undefined }
+      purge_expired_university_archives: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       restore_university_archive: {
         Args: { p_archive_id: string }
         Returns: undefined
