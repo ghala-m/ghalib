@@ -36,6 +36,20 @@
       "when": 1794661694074,
       "tag": "0004_professors_read_scoped",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796849696586,
+      "tag": "0005_course_weeks",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796849705671,
+      "tag": "0006_course_weeks_policy_perf",
+      "breakpoints": true
     }
   ]
 }

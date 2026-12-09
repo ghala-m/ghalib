@@ -395,6 +395,69 @@ export type Database = {
           },
         ]
       }
+      course_weeks: {
+        Row: {
+          completed: boolean
+          course_id: string
+          created_at: string
+          end_date: string | null
+          id: string
+          notes: string | null
+          outcomes: string | null
+          resources: NonNullable<Json>
+          start_date: string | null
+          tasks: string | null
+          textbook: string | null
+          title: string | null
+          topic: string | null
+          user_id: string
+          week_number: number
+        }
+        ComputedFields: never
+        Insert: {
+          completed?: boolean
+          course_id: string
+          created_at?: string
+          end_date?: string | null
+          id?: string
+          notes?: string | null
+          outcomes?: string | null
+          resources?: NonNullable<Json>
+          start_date?: string | null
+          tasks?: string | null
+          textbook?: string | null
+          title?: string | null
+          topic?: string | null
+          user_id?: string
+          week_number: number
+        }
+        Update: {
+          completed?: boolean
+          course_id?: string
+          created_at?: string
+          end_date?: string | null
+          id?: string
+          notes?: string | null
+          outcomes?: string | null
+          resources?: NonNullable<Json>
+          start_date?: string | null
+          tasks?: string | null
+          textbook?: string | null
+          title?: string | null
+          topic?: string | null
+          user_id?: string
+          week_number?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "course_weeks_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       courses: {
         Row: {
           alt_group: string | null
