@@ -234,7 +234,10 @@ export function CourseWeeklyCalendar({
       return extract({ data: payload });
     },
     onSuccess: (res) => {
-      if (res.weeks.length === 0) return toast.error(s.nothing);
+      if (res.weeks.length === 0) {
+        toast.error(s.nothing);
+        return;
+      }
       replaceWeeks.mutate(res.weeks);
       toast.success(s.imported);
     },
@@ -325,7 +328,10 @@ export function CourseWeeklyCalendar({
             variant="secondary"
             disabled={busy}
             onClick={() => {
-              if (!term?.start_date) return toast.error(s.noTerm);
+              if (!term?.start_date) {
+                toast.error(s.noTerm);
+                return;
+              }
               if (!confirmReplace()) return;
               replaceWeeks.mutate(generateWeekRanges(term.start_date, term.weeks_count ?? 16));
             }}

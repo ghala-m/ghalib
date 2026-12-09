@@ -30,6 +30,7 @@ import { CourseFormDialog } from "@/components/app/CourseFormDialog";
 import { CalendarView } from "@/components/app/CalendarView";
 import { ItemDialog } from "@/components/app/ItemDialog";
 import { Button } from "@/components/ui/button";
+import { CourseWeeklyCalendar } from "@/components/app/CourseWeeklyCalendar";
 
 export const Route = createFileRoute("/_authenticated/courses/$courseId")({
   head: () => ({
@@ -220,6 +221,15 @@ function CoursePage() {
             weight: i.weight,
           }))}
           gradeWeights={weights.map((w) => ({ category: w.category, percentage: w.percentage }))}
+        />
+      )}
+
+      {user && (
+        <CourseWeeklyCalendar
+          courseId={course.id}
+          userId={user.id}
+          courseName={course.name}
+          items={items.map((i) => ({ id: i.id, title: i.title, type: i.type, due_date: i.due_date, completed: i.completed }))}
         />
       )}
 
